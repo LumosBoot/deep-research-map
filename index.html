@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Deep Research Agent · 项目地图</title>
+<style>
+:root{--paper:#fff;--ink:#172c38;--sub:#516573;--line:#dae3e8;--mist:#f4f7f9;--route:#14658c;--wash:#edf6fb;--pass:#08705b;--shade:#ecf8f4;--rail:#94baca;--base:#829aa7;--purp:#6e50a0;--todo:#995409}
+@media(prefers-color-scheme:dark){:root{--paper:#151e25;--ink:#f0f4f7;--sub:#b8c9d4;--line:#3a4852;--mist:#1f2b35;--route:#8fd2f2;--wash:#203b4a;--pass:#70dfc3;--shade:#183931;--rail:#497389;--base:#80a0b2;--purp:#ccb1f7;--todo:#f5be79}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:34px 34px 25px}
+a{color:var(--route);text-underline-offset:4px;text-decoration-thickness:1px}
+button,summary{color:inherit;font:inherit;cursor:pointer}
+button{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:7px 14px}
+button:hover,summary:hover{color:var(--route)}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em;line-height:1.35}h2{font-size:16px}h3{font-size:18px;line-height:1.5}
+h1 span{color:var(--route);font-size:.78em;font-weight:550}
+header,footer,.right,.demo,.tools{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+header p,small,footer,.sub{color:var(--sub);font-size:13px}
+header p{margin-top:5px}.right{gap:10px}.right a{text-decoration:none;color:var(--paper);background:var(--ink);padding:8px 14px;border-radius:9px}
+section{display:grid;grid-template-columns:143px minmax(0,1fr);position:relative}
+section:before{content:"";position:absolute;left:7px;inset-block:0;border-left:2px solid var(--rail)}
+section:first-of-type:before{top:31px}section:last-of-type:before{bottom:auto;height:31px}
+.station{padding:19px 0 0 29px;position:relative}
+.station:before{content:"";position:absolute;left:1px;top:25px;background:var(--paper);width:10px;height:10px;border:2px solid var(--route);border-radius:50%}
+.active .station:before{background:var(--route);box-shadow:0 0 0 4px var(--wash)}
+.body{padding:18px 0 20px;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.body>p{color:var(--sub);margin-top:6px}.demo{margin-top:10px;justify-content:flex-start;font-size:14px;gap:7px 18px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tabs button{padding:10px 10px 9px;line-height:1.55;text-align:left;font-weight:600}
+.tabs small{display:block;font-size:12px;font-weight:500;letter-spacing:.02em}
+.tabs button[aria-pressed=true]{border-color:var(--route);background:var(--wash);color:var(--route)}
+.step{padding:12px 15px;background:var(--mist);margin-top:9px;border-radius:9px}
+.step b{color:var(--route);margin-right:5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.output{padding:1px 14px;border-left:3px solid var(--route)}.output:last-child{border-color:var(--purp)}
+.output p{font-size:14px;color:var(--sub);margin:4px 0 7px}
+.output a{font-weight:600}
+.figures{margin-top:12px}.chart{background:var(--mist);border-radius:10px;padding:13px 16px}
+.chart h3{font-size:15px}.value{font-size:25px;line-height:1.3;font-weight:650;letter-spacing:-.04em;margin:3px 0 9px}
+.value em{font-style:normal;font-size:14px;color:var(--sub);font-weight:400;margin-left:5px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-top:4px}.bar i{height:8px;flex:1;background:var(--line);border-radius:5px;overflow:hidden}
+i:before{content:"";display:block;width:var(--width);height:100%;background:var(--base);border-radius:5px}.after i:before{background:var(--pass)}
+.bar strong{width:55px;text-align:right}.after{color:var(--pass)}
+summary{list-style:none;display:flex;gap:9px;align-items:center;padding:8px 0;color:var(--route);font-weight:550}
+summary::-webkit-details-marker{display:none}summary:before{content:"＋";font-size:17px;line-height:1}details[open]>summary:before{content:"−"}
+#cases{margin-top:8px}.case{border-top:1px solid var(--line)}.case summary{color:var(--ink);font-size:14px}
+.case summary span{color:var(--sub);font-size:12px}.case summary b{font-size:13px;margin-left:auto;color:var(--pass);white-space:nowrap}
+.case:not([data-miss="0"]) summary b{color:var(--todo)}
+.case p{padding:2px 12px 7px 30px;font-size:14px}.case p:last-child{color:var(--sub);padding-bottom:12px}
+.tools{font-size:13px;margin:0 0 10px;color:var(--sub)}.tools input{accent-color:var(--route)}
+.note{background:var(--shade);padding:12px 15px;border-radius:9px}.note b{color:var(--pass)}
+footer{padding-top:16px}
+@media(max-width:720px){
+main{padding:20px 16px}section{grid-template-columns:1fr;padding-left:24px}
+.station{padding:16px 0 7px;display:flex;align-items:baseline;gap:10px}
+.station:before{left:-23px;top:22px}section:first-of-type:before{top:28px}section:last-of-type:before{height:28px}
+.body{padding:0 0 15px}.tabs{grid-template-columns:repeat(2,1fr)}
+.pair{grid-template-columns:1fr}.right,.demo{font-size:14px}
+summary,button,.right a{min-height:44px}.case summary{gap:5px}.case summary span{display:none}.case p{padding-left:0}
+}
+@media(max-width:415px){h1 span{display:block;margin-top:3px}.case summary{flex-wrap:wrap}}
+@media print{:root{--paper:white;--ink:#15232b;--sub:#344957;--route:#135478;--mist:#f4f6f7}
+main{padding:0}body{font-size:12px}.right,.tools,.tabs{display:none}.step[hidden]{display:block}section,.case,.chart{break-inside:avoid}#cases{display:none}.bar i{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Deep Research Agent <span> / 项目地图</span></h1><p>OpenCamp 项目二　·　Python　·　CNB 研究员 NPC</p></div>
+<div class="right"><button type="button" id="print">打印</button><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/issues/3">查看演示 ↗</a></div></header>
+<section>
+<div class="station"><h2>研究起点</h2><small>一次真实追问</small></div>
+<div class="body"><h3>PR 还没合并，研究员读到的是哪一版 Wiki？</h3>
+<p>研究员运行默认分支上的代码，但按 PR 源提交读取首页和证据文件。首次回答只找到了触发配置和源提交变量。修复检索后，同一个问题的回答补齐了读取过程和对应的源码行。</p>
+<div class="demo"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/5#comment-2132782630219636736">第一次回答 · 3/8 项</a><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/5#comment-2132804258211127296">修复后回答 · 8/8 项</a><small>同一问题，逐项检查文字与引文</small></div></div></section>
+<section><div class="station"><h2>研究流程</h2><small>点选查看各步</small></div>
+<div class="body" id="flow"><div class="tabs" role="group" aria-label="选择研究阶段">
+<button type="button" aria-pressed="true" aria-controls="plan"><small>01　Planner</small>拆分问题</button>
+<button type="button" aria-pressed="false" aria-controls="read"><small>02　Researcher</small>多源检索</button>
+<button type="button" aria-pressed="false" aria-controls="review"><small>03　Reflector</small>检查缺口</button>
+<button type="button" aria-pressed="false" aria-controls="write"><small>04　Writer</small>撰写结论</button>
+</div>
+<div aria-live="polite">
+<div class="step" id="plan"><b>规划</b>以“Reflection 在什么条件下停止补查”为例，先判断这是课程知识问题，再为它选择知识库和检索词。复杂任务可拆成 1 至 4 个子问题。</div>
+<div class="step" id="read"><b>取证</b>保留课程段落及原始链接。需要解释代码时读取固定提交的文件，查公开信息时检索网页摘要。每轮网页或知识库查询最多取三条结果。</div>
+<div class="step" id="review"><b>补查</b>假设已有材料只提到通过评审即可停止，还缺少轮数上限，就带着这个问题继续查。证据充分、达到上限或没有新信息时停止，并记录未解决的问题。</div>
+<div class="step" id="write"><b>交付</b>把每个结论对应到实际读取的原文。Markdown 方便阅读，独立 JSON 保存任务、材料、引文和剩余疑问，便于回看。</div>
+</div></div></section>
+<section><div class="station"><h2>实际产物</h2><small>点击核对原文</small></div>
+<div class="body pair"><div class="output"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/main/reports/reflection-kb.md">研究报告 ↗</a><p>沿引文跳回课程原文，核对评审通过和达到轮数上限这两种停止条件。</p></div>
+<div class="output"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/main/wiki/index.md">仓库 Wiki ↗</a><p>从概览进入架构、核心模块或执行流程，再沿源码链接检查具体实现。</p></div></div></section>
+<section class="active"><div class="station"><h2>验证结果</h2><small>本地对照实验</small></div>
+<div class="body"><h3>模型收到的材料里，能找到多少目标代码？</h3>
+<p>固定 PR #5 的证据，回放 13 道题。24 个不同的目标位置在不同题目中共被检查 55 次。两组数据分别衡量检索和选材，不代表回答准确率。</p>
+<div class="pair figures">
+<div class="chart"><h3>检索命中 · 同一存档</h3><div class="value">81.8% <em>增加 3 次命中</em></div>
+<div class="bar">基线<i style="--width:76.36%"></i><strong>42/55</strong></div>
+<div class="bar after">优化<i style="--width:81.82%"></i><strong>45/55</strong></div></div>
+<div class="chart"><h3>首读覆盖 · 选材模拟</h3><div class="value">24/24 <em>新增 5 个位置</em></div>
+<div class="bar">基线<i style="--width:79.17%"></i><strong>19/24</strong></div>
+<div class="bar after">优化<i style="--width:100%"></i><strong>24/24</strong></div></div>
+</div>
+<details id="cases"><summary>查看 13 道题的原文和漏检原因</summary>
+<div class="tools"><label><input type="checkbox" id="filter"> 只看仍有漏检的题目</label><span id="count" aria-live="polite">13 题 · 基线 → 优化</span></div>
+<details class="case" data-miss="0"><summary><span>01</span>触发与 PR 预览<b>8/8 → 8/8</b></summary><p>Issue 和 PR 的评论分别通过什么事件触发研究员？在这个尚未合并的 PR 里，研究员如何读取新版 Wiki，为什么不会读到 main 上的旧版？请引用 .cnb.yml 和 agent/issue_npc.py 的源码行号。</p><p>本题全部目标片段都已进入上下文。</p></details>
+<details class="case" data-miss="1"><summary><span>02</span>预览分支选择<b>5/6 → 5/6</b></summary><p>我在 PR 里问 Wiki，程序读的是哪个分支的文档？请说明怎么选取并加载首页和证据。</p><p>已存档但未召回的内容包括PR 源提交变量。</p></details>
+<details class="case" data-miss="1"><summary><span>03</span>未合并文档定位<b>4/6 → 5/6</b></summary><p>合并请求还没合入，机器人怎样找到这次预览的知识库首页和对应证据？</p><p>已存档但未召回的内容包括PR 源提交变量。</p></details>
+<details class="case" data-miss="0"><summary><span>04</span>临时目录<b>5/6 → 6/6</b></summary><p>在 agent/issue_npc.py 中，提问时如何决定使用本地还是临时目录？怎样从源提交读取文档？</p><p>本题全部目标片段都已进入上下文。</p></details>
+<details class="case" data-miss="0"><summary><span>05</span>预览函数调用链<b>6/6 → 6/6</b></summary><p>请沿调用链说明 pr_wiki 是在哪个分支调用的，它怎样读取 index.md 和 evidence.json？</p><p>本题全部目标片段都已进入上下文。</p></details>
+<details class="case" data-miss="1"><summary><span>06</span>研究任务分发<b>2/3 → 2/3</b></summary><p>agent/reflector.py 的 run_research 如何将网页和知识库任务交给 investigate_search，并将结果送给报告生成函数？</p><p>未存档的内容包括任务分发调用。</p></details>
+<details class="case" data-miss="0"><summary><span>07</span>切换检索来源<b>3/3 → 3/3</b></summary><p>agent/researcher.py 的 investigate_search 如何选用知识库和网页检索，每次取几条？</p><p>本题全部目标片段都已进入上下文。</p></details>
+<details class="case" data-miss="0"><summary><span>08</span>去重与停止补查<b>1/2 → 2/2</b></summary><p>agent/researcher.py 如何去重，什么情况下停止补查？</p><p>本题全部目标片段都已进入上下文。</p></details>
+<details class="case" data-miss="0"><summary><span>09</span>规划参数校验<b>2/2 → 2/2</b></summary><p>agent/planner.py 里 plan_research 怎样拒绝非法来源和没有检索词的任务？</p><p>本题全部目标片段都已进入上下文。</p></details>
+<details class="case" data-miss="2"><summary><span>10</span>报告证据写入<b>0/2 → 0/2</b></summary><p>agent/writer.py 的 write_report_bundle 怎样保留任务和证据并将快照写入文件？</p><p>未存档的内容包括写入证据快照、任务记录。</p></details>
+<details class="case" data-miss="2"><summary><span>11</span>工具异常<b>0/2 → 0/2</b></summary><p>tools/web_search.py 的 web_search 和 tools/kb_search.py 的 kb_search 遇到服务限流和 CLI 超时分别怎么处理？</p><p>未存档的内容包括网页限流处理、知识库超时处理。</p></details>
+<details class="case" data-miss="0"><summary><span>12</span>重复更新<b>2/2 → 2/2</b></summary><p>agent/issue_npc.py 里 update_wiki 如何固定生成的版本，重试为什么会复用已经存在的分支？</p><p>本题全部目标片段都已进入上下文。</p></details>
+<details class="case" data-miss="3"><summary><span>13</span>跨模块取证<b>4/7 → 4/7</b></summary><p>请沿源代码说明 agent/reflector.py 如何把网页或知识库子问题交给 agent/researcher.py，后者如何选择检索工具、去重，并把证据交给 Writer？请标注行号。</p><p>未存档的内容包括任务分发调用、写入证据快照。已存档但未召回的内容包括按来源和内容去重。</p></details>
+</details></div></section>
+<section><div class="station"><h2>下一步</h2><small>剩余 10 次漏检</small></div><div class="body">
+<div class="note"><b>7 次缺少材料</b>　生成下一版 Wiki 时，核对任务分发、报告写入和工具异常处理的源码是否已存档。<br><b>3 次已有材料</b>　检查不同问法下，源提交变量和去重逻辑能否被检索到。</div>
+</div></section>
+<footer><span>离线可用 · 打开仓库与公开演示需要联网</span><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/main/docs/RESULTS.md">评测方法和证据来源 ↗</a><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent">项目仓库 ↗</a></footer>
+</main>
+<script>
+const stages = Array.from(document.querySelectorAll('.tabs button'));
+function choose(button) {
+  for (const step of stages) {
+    step.setAttribute('aria-pressed', String(step === button));
+    document.getElementById(step.getAttribute('aria-controls')).hidden = step !== button;
+  }
+}
+for (const stage of stages) stage.addEventListener('click', () => choose(stage));
+choose(stages[0]);
+document.getElementById('filter').addEventListener('change', event => {
+  let count = 0;
+  for (const item of document.querySelectorAll('.case')) {
+    item.hidden = event.target.checked && item.dataset.miss === '0';
+    if (!item.hidden) count++;
+  }
+  document.getElementById('count').textContent = count + ' 题 · 基线 → 优化';
+});
+document.getElementById('print').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
