@@ -2,148 +2,882 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Deep Research Agent · 项目地图</title>
 <style>
-:root{--paper:#fff;--ink:#172c38;--sub:#516573;--line:#dae3e8;--mist:#f4f7f9;--route:#14658c;--wash:#edf6fb;--pass:#08705b;--shade:#ecf8f4;--rail:#94baca;--base:#829aa7;--purp:#6e50a0;--todo:#995409}
-@media(prefers-color-scheme:dark){:root{--paper:#151e25;--ink:#f0f4f7;--sub:#b8c9d4;--line:#3a4852;--mist:#1f2b35;--route:#8fd2f2;--wash:#203b4a;--pass:#70dfc3;--shade:#183931;--rail:#497389;--base:#80a0b2;--purp:#ccb1f7;--todo:#f5be79}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1050px;margin:auto;padding:34px 34px 25px}
-a{color:var(--route);text-underline-offset:4px;text-decoration-thickness:1px}
-button,summary{color:inherit;font:inherit;cursor:pointer}
-button{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:7px 14px}
-button:hover,summary:hover{color:var(--route)}
-:focus-visible{outline:3px solid var(--route);outline-offset:3px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em;line-height:1.35}h2{font-size:16px}h3{font-size:18px;line-height:1.5}
-h1 span{color:var(--route);font-size:.78em;font-weight:550}
-header,footer,.right,.demo,.tools{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
-header{padding-bottom:18px;border-bottom:1px solid var(--line)}
-header p,small,footer,.sub{color:var(--sub);font-size:13px}
-header p{margin-top:5px}.right{gap:10px}.right a{text-decoration:none;color:var(--paper);background:var(--ink);padding:8px 14px;border-radius:9px}
-section{display:grid;grid-template-columns:143px minmax(0,1fr);position:relative}
-section:before{content:"";position:absolute;left:7px;inset-block:0;border-left:2px solid var(--rail)}
-section:first-of-type:before{top:31px}section:last-of-type:before{bottom:auto;height:31px}
-.station{padding:19px 0 0 29px;position:relative}
-.station:before{content:"";position:absolute;left:1px;top:25px;background:var(--paper);width:10px;height:10px;border:2px solid var(--route);border-radius:50%}
-.active .station:before{background:var(--route);box-shadow:0 0 0 4px var(--wash)}
-.body{padding:18px 0 20px;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
-.body>p{color:var(--sub);margin-top:6px}.demo{margin-top:10px;justify-content:flex-start;font-size:14px;gap:7px 18px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.tabs button{padding:10px 10px 9px;line-height:1.55;text-align:left;font-weight:600}
-.tabs small{display:block;font-size:12px;font-weight:500;letter-spacing:.02em}
-.tabs button[aria-pressed=true]{border-color:var(--route);background:var(--wash);color:var(--route)}
-.step{padding:12px 15px;background:var(--mist);margin-top:9px;border-radius:9px}
-.step b{color:var(--route);margin-right:5px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.output{padding:1px 14px;border-left:3px solid var(--route)}.output:last-child{border-color:var(--purp)}
-.output p{font-size:14px;color:var(--sub);margin:4px 0 7px}
-.output a{font-weight:600}
-.figures{margin-top:12px}.chart{background:var(--mist);border-radius:10px;padding:13px 16px}
-.chart h3{font-size:15px}.value{font-size:25px;line-height:1.3;font-weight:650;letter-spacing:-.04em;margin:3px 0 9px}
-.value em{font-style:normal;font-size:14px;color:var(--sub);font-weight:400;margin-left:5px}
-.bar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-top:4px}.bar i{height:8px;flex:1;background:var(--line);border-radius:5px;overflow:hidden}
-i:before{content:"";display:block;width:var(--width);height:100%;background:var(--base);border-radius:5px}.after i:before{background:var(--pass)}
-.bar strong{width:55px;text-align:right}.after{color:var(--pass)}
-summary{list-style:none;display:flex;gap:9px;align-items:center;padding:8px 0;color:var(--route);font-weight:550}
-summary::-webkit-details-marker{display:none}summary:before{content:"＋";font-size:17px;line-height:1}details[open]>summary:before{content:"−"}
-#cases{margin-top:8px}.case{border-top:1px solid var(--line)}.case summary{color:var(--ink);font-size:14px}
-.case summary span{color:var(--sub);font-size:12px}.case summary b{font-size:13px;margin-left:auto;color:var(--pass);white-space:nowrap}
-.case:not([data-miss="0"]) summary b{color:var(--todo)}
-.case p{padding:2px 12px 7px 30px;font-size:14px}.case p:last-child{color:var(--sub);padding-bottom:12px}
-.tools{font-size:13px;margin:0 0 10px;color:var(--sub)}.tools input{accent-color:var(--route)}
-.note{background:var(--shade);padding:12px 15px;border-radius:9px}.note b{color:var(--pass)}
-footer{padding-top:16px}
-@media(max-width:720px){
-main{padding:20px 16px}section{grid-template-columns:1fr;padding-left:24px}
-.station{padding:16px 0 7px;display:flex;align-items:baseline;gap:10px}
-.station:before{left:-23px;top:22px}section:first-of-type:before{top:28px}section:last-of-type:before{height:28px}
-.body{padding:0 0 15px}.tabs{grid-template-columns:repeat(2,1fr)}
-.pair{grid-template-columns:1fr}.right,.demo{font-size:14px}
-summary,button,.right a{min-height:44px}.case summary{gap:5px}.case summary span{display:none}.case p{padding-left:0}
+/* Shared colors for the map, the two journeys and the test results. */
+:root {
+  color-scheme:light;
+  --paper:#fff;--ink:#102c45;--soft:#405971;--low:#4e657a;--line:#d9e4ed;--pale:#f4f8fb;
+  --blue:#105ca9;--accent:#1765b5;--wash:#edf6ff;--track:#b8d3eb;--mid:#5297d8;
+  --green:#087367;--tint:#e7f7f3;--bar:#118374;--base:#849aad;--shade:#fff;--focus:#166fdb;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
 }
-@media(max-width:415px){h1 span{display:block;margin-top:3px}.case summary{flex-wrap:wrap}}
-@media print{:root{--paper:white;--ink:#15232b;--sub:#344957;--route:#135478;--mist:#f4f6f7}
-main{padding:0}body{font-size:12px}.right,.tools,.tabs{display:none}.step[hidden]{display:block}section,.case,.chart{break-inside:avoid}#cases{display:none}.bar i{print-color-adjust:exact}}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme:dark;
+    --paper:#101c29;--ink:#f0f6fc;--soft:#c5d6e7;--low:#a9c0d5;--line:#33495d;--pale:#172838;
+    --blue:#8dcaff;--accent:#286bb8;--wash:#173550;--track:#355c7d;--mid:#83b6ef;
+    --green:#6fdbc5;--tint:#133b3a;--bar:#59bea9;--base:#7c96ac;--shade:#132638;--focus:#ffd67a;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+main{max-width:1160px;margin:auto;padding:0 44px 30px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(29px,3.45vw,44px);line-height:1.17;letter-spacing:-.042em;font-weight:735}
+h2{font-size:17px;line-height:1.5;font-weight:660}
+h3{font-size:19px;line-height:1.52;letter-spacing:-.01em}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,summary,input,label{cursor:pointer}
+button,summary{font:inherit;color:inherit}
+button{border:0;background:transparent;padding:0}
+small,.caption,footer,.origin,.links,.excerpt a{font-size:13px}
+.caption,small,footer{color:var(--low)}
+code{font: .92em/1.55 var(--mono);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+:target{scroll-margin-top:22px}
+.icons{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+a .ico:last-child{width:14px;height:14px;stroke-width:2;vertical-align:-.12em}
+.skip{position:absolute;left:8px;top:-8em;z-index:4;padding:8px;background:var(--paper)}
+.skip:focus{top:5px}
+.mast,.brand,nav,nav a,nav button,.hero,.switch,.switch button,.file,.links,.tools,footer{display:flex;align-items:center}
+.mast,.hero,footer{justify-content:space-between;gap:20px}
+.mast{min-height:72px;border-bottom:1px solid var(--line)}
+.brand{font-weight:680;gap:10px;font-size:15px}
+.brand span{display:inline-flex;align-items:center;font-size:14px;font-weight:500;color:var(--low)}
+.brand span:before{content:"/";margin-right:10px;color:var(--base);font-weight:400}
+nav{gap:10px}
+nav button,nav a{gap:6px;justify-content:center;min-height:38px;border-radius:8px;font-size:14px}
+nav a{text-decoration:none;font-weight:570;padding:0 7px}
+nav button{border:1px solid var(--line);padding:0 12px}
+nav button:hover,nav a:hover{background:var(--pale);color:var(--blue)}
+nav #theme{padding:0;width:38px}
+.hero{padding:31px 0 32px;border-bottom:1px solid var(--line)}
+.intro p{margin-top:9px;color:var(--soft);font-size:15px}
+.figures{width:40%;max-width:418px;flex:none}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.edition{margin-top:11px;color:var(--low);font-size:12px;text-align:center}
+.metrics>div{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;position:relative}
+.metrics>div+div:before{position:absolute;left:0;top:8px;bottom:8px;content:"";width:1px;background:var(--line)}
+.metrics dt{color:var(--low);font-size:13px}
+.metrics dd{font-size:31px;letter-spacing:-.04em;line-height:1.15;font-weight:680;color:var(--blue)}
+/* The line runs between section headings. Only the last station ends it. */
+.track{position:relative;display:grid;grid-template-columns:clamp(147px,15vw,182px) minmax(0,1fr);--point:37px}
+.track:before{position:absolute;content:"";width:2px;background:var(--track);top:0;bottom:0;left:8px}
+.current:before{top:var(--point)}.last:before{bottom:auto;height:var(--point)}
+.station{position:relative;padding:24px 0 0 32px}
+.station:before{position:absolute;content:"";left:2px;top:calc(var(--point) - 7px);width:10px;height:10px;border:2px solid var(--blue);border-radius:50%;background:var(--paper)}
+.current .station:before,.improvement .station:before{background:var(--blue);box-shadow:0 0 0 5px var(--wash)}
+.station small{display:block;margin-top:4px}
+.body{min-width:0;padding:23px 0 24px;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+#demo .body{border:0;padding-bottom:0}
+.switch{display:inline-flex;gap:4px;background:var(--pale);padding:4px;border-radius:10px}
+.switch button{gap:8px;border-radius:7px;font-size:15px;justify-content:center;font-weight:600;color:var(--low);padding:7px 20px}
+.switch button[aria-pressed="true"]{background:var(--accent);color:white}
+.switch button[aria-pressed="false"]:hover{color:var(--blue)}
+article{margin-top:13px;display:grid;grid-template-columns:minmax(0,1.53fr) minmax(315px,1fr);align-items:center;background:var(--wash);border-radius:14px;padding:22px 24px;gap:23px}
+.origin,.excerpt a{font-weight:600;text-decoration:none}
+.origin:hover,.excerpt a:hover,.links a:hover{text-decoration:underline}
+.brief h3{font-size:clamp(19px,2vw,23px);margin:5px 0 7px;line-height:1.41}
+.brief p,.intro-note,.last p,.live p,.tests p{color:var(--soft)}
+.excerpt{border-left:1px solid var(--track);padding:2px 0 2px 21px;font-size:14px}
+.excerpt div{display:grid;grid-template-columns:3em 1fr;gap:5px;margin-top:8px;line-height:1.55}
+.excerpt span{font:12px/1.75 var(--mono);color:var(--low)}
+.excerpt code{font-size:13px;font-weight:520;letter-spacing:-.02em}
+.process .body{padding-top:20px;padding-bottom:18px}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stages button{position:relative;display:flex;align-items:center;gap:10px;text-align:left;font-weight:600;line-height:1.45;color:var(--soft);min-height:50px;border-radius:5px}
+.stages small{display:block;margin-top:1px;font-size:12px;font-weight:450}
+.dot{width:29px;height:29px;flex:none;border:1px solid var(--track);border-radius:50%;display:grid;place-items:center;color:var(--blue);font:600 13px/1 var(--mono)}
+.stages button:not(:last-child):after{content:"";height:1px;flex:1;min-width:8px;margin-left:4px;background:var(--track)}
+.stages button:hover .dot{box-shadow:0 0 0 4px var(--wash)}
+.stages button[aria-pressed="true"],.stages button[aria-pressed="true"] small{color:var(--blue)}
+.stages button[aria-pressed="true"] .dot{color:white;background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--wash)}
+.panels{margin-top:12px}
+.step{padding:16px 20px;background:var(--pale);border-radius:10px}
+.step dl{display:grid;grid-template-columns:.82fr 1.2fr 1fr;gap:16px;font-size:14px}
+.step dl>div+div{border-left:1px solid var(--line);padding-left:17px}
+.step dt{color:var(--blue);font-weight:650;margin-bottom:4px;font-size:13px}
+.step dl>div:last-child dt{color:var(--green)}
+.step dd{color:var(--soft)}
+.caption{margin-top:10px}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.file{gap:11px;text-decoration:none;color:var(--ink);font-weight:620;line-height:1.5;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--shade)}
+.file small{display:block;font-weight:400;font-size:12px;margin-top:2px}
+.file .ico:first-child{color:var(--blue);width:22px;height:22px}
+.file .ico:last-child{margin-left:auto;color:var(--low)}
+.file:hover{border-color:var(--blue);color:var(--blue);background:var(--wash)}
+.intro-note{margin-top:5px}
+summary{list-style:none;display:flex;gap:12px;align-items:center;font-size:15px;font-weight:580;min-height:48px;padding:10px 0;line-height:1.55}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"";width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(-45deg);margin:0 3px;flex:none;color:var(--blue)}
+details[open]>summary:before{transform:translateY(-2px) rotate(45deg)}
+summary:hover,details[open]>summary{color:var(--blue)}
+summary b,summary small{margin-left:auto;flex:none}
+summary b{font-size:14px;color:var(--green);white-space:nowrap;font-weight:620}
+summary small{font-weight:500}
+.examples{margin-top:14px;border-top:1px solid var(--line)}
+.compare{border-bottom:1px solid var(--line)}
+.explain,.compare .source{margin-left:25px}
+.explain p,.tests p,.live p{color:var(--soft);font-size:14px}
+.explain p{display:flex;gap:11px;margin-bottom:4px}
+.explain b{font-weight:550;color:var(--low);flex:none}
+.source{margin:11px 0;background:var(--pale);padding:11px 14px;border-radius:8px}
+.filename,.line{font:13px/1.6 var(--mono)}
+.filename{font-weight:600;margin:0 0 3px;color:var(--soft)}
+.line{display:grid;grid-template-columns:5.5em minmax(0,1fr);padding:3px 0;align-items:baseline}
+.line>span{color:var(--low)}.line code{font-size:13px;white-space:pre-wrap;word-break:break-word}
+.line+.filename{padding-top:9px;margin-top:5px;border-top:1px solid var(--line)}
+.line a{text-decoration:none}.line a:hover{text-decoration:underline}
+.locate{display:inline-block;margin:0 0 16px 25px;font-size:14px}
+.links{flex-wrap:wrap;gap:8px 18px}
+.links a{text-decoration:none;font-weight:550}
+.live p,.live .links,.tests p{margin:0 0 10px 25px}
+.live .caption{font-size:13px;color:var(--low)}.live summary small{color:var(--blue)}
+.improvement .body{padding-bottom:13px}
+.charts,.variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.chart{background:var(--pale);padding:15px 18px;border-radius:10px}
+.chart h3,.group>h3{font-size:15px;margin-bottom:11px}
+.bar{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.85;color:var(--low);margin:3px 0}
+.bar span{width:4.3em}.bar b{width:3.4em;text-align:right;font-size:14px;color:var(--ink)}
+.bar i{flex:1;background:var(--line);height:9px;border-radius:6px;overflow:hidden}
+.bar i:before{content:"";display:block;height:100%;width:var(--pct);background:var(--base);border-radius:6px}
+.bar.rank i:before{background:var(--accent)}.bar.full i:before{background:var(--bar)}
+.bar.full b,.bar.full{color:var(--green)}
+.variants{margin-top:10px;font-size:13px;color:var(--low)}
+.variants b{font-weight:550;color:var(--ink);margin-left:6px;display:inline-block}
+#cases{margin:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cases>summary{color:var(--blue)}
+.tools{font-size:14px;color:var(--low);gap:14px;flex-wrap:wrap}
+.tools input{accent-color:var(--blue);margin:0 7px 0 0;width:16px;height:16px;vertical-align:-3px}
+.tools label,.tools button{padding:5px 0}
+.tools button{margin-left:auto;color:var(--blue)}
+.group>h3{margin:14px 0 0;background:var(--wash);color:var(--blue);padding:7px 12px;border-radius:6px;font-size:14px}
+.case:not(:last-child),.tests details:not(:last-child){border-bottom:1px solid var(--line)}
+.case summary{font-size:14px}
+.case summary span{font:12px var(--mono);color:var(--low)}
+.case:not([data-miss="0"]) summary span{color:var(--blue);font-weight:700}
+.case p,.case .source{margin:0 0 11px 25px}
+.case p{font-size:14px;color:var(--soft)}.case p:first-of-type{font-weight:560;color:var(--ink)}
+.case .alt{font-size:13px;color:var(--low)}
+.case:target>summary{color:var(--blue)}
+.tests{padding-block:11px}
+.tests summary small{color:var(--green)}
+.last p+p{margin-top:7px}
+.last .body{border:0}
+footer{border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media screen {
+  .ready .step h3{display:none}
+  :root:not(.ready) .stages,:root:not(.ready) .switch,:root:not(.ready) #theme,:root:not(.ready) #print,:root:not(.ready) .tools,:root:not(.ready) .locate{display:none}
+  :root:not(.ready) .step{margin-top:10px}
+}
+@media screen and (max-width:960px){
+  main{padding:0 25px 25px}
+  .track{grid-template-columns:138px minmax(0,1fr)}
+  .station{padding-left:27px}.station small{font-size:12px}
+  .hero{gap:14px}.intro p{font-size:14px}
+  .figures{min-width:320px}.metrics dd{font-size:26px}
+  article{padding:18px;gap:15px;grid-template-columns:minmax(0,1fr) minmax(265px,1fr)}
+  .excerpt{padding-left:14px}.excerpt code{font-size:12px}.excerpt div{grid-template-columns:2.4em 1fr}
+  .stages{gap:7px}.stages button{gap:7px;font-size:14px}
+  .stages button:not(:last-child):after{margin-left:0}.stages small{font-size:11px}
+  .step dl{gap:12px}.step dl>div+div{padding-left:12px}
+  .files{gap:9px}.file{padding:12px 10px;gap:8px;font-size:14px}.file .ico:first-child{width:18px}
+  .chart{padding:13px}.bar{gap:6px}.variants b{margin:0}
+}
+@media screen and (max-width:780px){
+  main{padding:0 21px 23px}
+  .mast{min-height:62px;gap:6px}
+  .hero{display:block;padding:23px 0}
+  .figures{margin-top:20px;max-width:540px;min-width:0;width:100%}
+  .metrics>div{gap:3px}
+  .track{grid-template-columns:minmax(0,1fr);padding-left:27px;--point:34px}
+  .track:before{left:6px}
+  .station{padding:21px 0 10px;display:flex;align-items:baseline;gap:10px}
+  .station:before{left:-27px}
+  .station small{margin:0}
+  .body,.process .body{padding:0 0 18px}
+  .tests,.improvement .body{padding-bottom:6px}
+  .tests summary{padding-top:7px}
+  .switch button,.stages button,nav button,nav a,.tools button,.tools label{min-height:44px}
+  nav #theme{width:44px}
+  .file small{font-size:12px}.line a{padding:6px 0}
+  .step dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .caption{margin-top:8px}
+}
+@media screen and (max-width:615px){
+  main{padding:0 16px 22px}
+  .brand{gap:6px;font-size:14px}.brand svg{width:25px}
+  .brand span{font-size:13px}.brand span:before{margin-right:6px}.brand span:first-of-type{display:none}
+  nav{gap:0}nav button,nav a{padding:0 6px;font-size:13px;border:0}nav button{width:40px}
+  nav #theme{width:35px}#print span{display:none}
+  .hero{padding:20px 0}.figures{margin-top:15px}.metrics dd{font-size:24px}
+  .metrics dt,.tools{font-size:12px}
+  .switch{display:flex}.switch button{font-size:14px;flex:1;padding:6px;gap:6px}
+  article{display:block;padding:16px;margin-top:11px}
+  .brief h3{font-size:18px}
+  .brief p,.intro-note,.last p{font-size:14px}
+  .excerpt{border:0;border-top:1px solid var(--track);margin-top:12px;padding:12px 0 0}
+  .excerpt div{margin-top:5px;grid-template-columns:2.6em 1fr}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stages button{border:1px solid var(--line);padding:8px;gap:8px;border-radius:8px}
+  .stages button[aria-pressed="true"]{background:var(--wash);border-color:var(--blue)}
+  .dot{width:23px;height:23px;font-size:12px}
+  .stages button:not(:last-child):after{display:none}
+  .step{padding:13px}
+  .step dl{display:block}
+  .step dl>div{display:grid;grid-template-columns:34px 1fr;gap:6px}
+  .step dl>div+div{padding:8px 0 0;border-left:0;border-top:1px solid var(--line);margin-top:8px}
+  .step dt{margin:0}.files,.charts,.variants{grid-template-columns:minmax(0,1fr)}
+  .file{padding:10px 13px;gap:12px}.file small{font-size:13px}.file .ico:first-child{width:21px}
+  h3{font-size:17px}
+  summary,.case summary{display:block;position:relative;font-size:14px;padding:11px 0 11px 20px}
+  summary:before{position:absolute;left:0;top:18px}
+  summary b,summary small{display:block;font-size:13px;margin-top:4px}
+  .case summary span{margin-right:7px}
+  .compare .source,.case .source,.case p,.live p,.tests p,.live .links,.explain,.locate{margin-left:0}
+  .explain p{gap:8px;margin-bottom:8px}.source{padding:11px}
+  .line{grid-template-columns:4.4em minmax(0,1fr)}.line,.line code,.filename{font-size:12px}
+  .tools{gap:4px 14px}.tools button{margin-left:0}
+  .charts{gap:9px}.variants{gap:5px}.variants b{margin-left:4px}
+  footer,.links{gap:10px 14px}
+}
+@media screen and (max-width:380px){
+  main{padding-inline:12px}.brand span{display:none}h1{font-size:26px}
+  .metrics dt{font-size:11px}
+  .track{padding-left:20px}.station:before{left:-20px}
+  .stages button{padding:7px 5px;gap:6px;font-size:13px}
+  .stages small{font-size:10.5px}.dot{width:20px;height:20px}
+  article{padding:13px}
+  .excerpt div{grid-template-columns:2.2em 1fr}.excerpt code{font-size:11px}
+  .tools{gap:4px 8px}.links{gap:9px}
+}
+@page{size:A4 portrait;margin:13mm 13mm 12mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:11px;line-height:1.44}
+  main{padding:0;max-width:none}
+  nav,.skip,.switch,.stages,.tools,#cases,.locate,.process .caption,summary:before,footer>span{display:none!important}
+  [data-story][hidden],.step[hidden]{display:block!important}
+  .mast{min-height:34px}.brand,.brand span{font-size:12px}.brand svg{width:21px}
+  .hero{padding:13px 0}.intro p{font-size:11px;margin-top:4px}h1{font-size:23px}
+  .figures{width:38%}.metrics dd{font-size:21px}.edition{font-size:10px;margin-top:5px}
+  .metrics dt,small,.caption,.links,.live .caption,.file small,.excerpt a,.origin,.excerpt span{font-size:10px}
+  .metrics>div{gap:2px}.station small{font-size:10px}
+  .track{grid-template-columns:101px minmax(0,1fr);--point:18px}
+  .station{padding:9px 0 0 23px}.station:before{left:4px;top:calc(var(--point) - 5px);width:6px;height:6px}
+  .station h2{font-size:12px}.station small{margin-top:2px}
+  h3,.brief h3,.chart h3{font-size:13px;margin:2px 0}
+  .body,.process .body,.improvement .body{padding:9px 0}
+  #demo .body,.current .station{padding-bottom:0}
+  #stories{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  article{display:block;padding:9px 11px;margin:0}
+  .excerpt{border:0;padding:6px 0 0;margin-top:6px;border-top:1px solid var(--track);font-size:10px}
+  .excerpt div{margin-top:1px;line-height:1.4}.excerpt code{font-size:10px}
+  .panels{margin:0}
+  .journey .process .body:before{display:block;font-size:12px;font-weight:650;color:var(--blue);margin-bottom:4px}
+  #journey-report .process .body:before{content:"研究报告   /   Issue #1"}
+  #journey-wiki .process .body:before{content:"DeepWiki   /   Issue #3"}
+  .step,.step[hidden]{display:grid!important;grid-template-columns:78px 1fr;gap:5px;padding:5px 0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+  .step:last-child{border:0}.step h3{font-size:11px}
+  .step dl{font-size:10.5px;gap:8px}
+  .step dt{display:inline;font-size:10px;margin-right:3px}.step dd{display:inline}
+  .step dl>div+div{padding-left:7px}
+  .file{padding:7px 8px;font-size:11px;gap:7px}.file .ico:first-child{width:15px}
+  .audit{break-before:page}.improvement:before{top:var(--point)}
+  .examples,.charts,.variants,.caption{margin-top:6px}
+  .explain,.compare .source,.tests p,.live p,.live .links{margin-left:0}
+  summary{font-size:11.5px;min-height:0;padding:5px 0;gap:4px}
+  summary b{font-size:11.5px}
+  .tests p,.live p,.explain p{font-size:11px;margin-bottom:3px}
+  .live .links{margin-bottom:2px}
+  .chart{padding:7px 10px}.chart h3{font-size:11px}
+  .bar,.bar b,.variants{font-size:10px}.bar{margin:0}.bar i{height:6px}
+  .filename,.line,.line code{font-size:10px}.source{margin:4px 0 7px;padding:5px 9px}.line{padding:0}
+  .tests{padding:5px 0}.tests summary{padding:3px 0}
+  .footlinks,footer{margin-top:6px}footer{padding:6px 0}
+  section,.compare,.step{break-inside:avoid}
+}
 </style>
 </head>
 <body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6 M8 12h8 M8 16h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+  <symbol id="i-json" viewBox="0 0 24 24"><path d="M9 3H8q-3 0-3 3v3q0 3-3 3 3 0 3 3v3q0 3 3 3h1M15 3h1q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3h-1"/></symbol>
+  <symbol id="i-pr" viewBox="0 0 24 24"><path d="M5 7v10m14 0V8q0-3-3-3h-5m3-3-3 3 3 3"/><circle cx="5" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+  <symbol id="i-dark" viewBox="0 0 24 24"><path d="M20.7 13.2A9 9 0 0 1 10.9 3a9 9 0 1 0 9.8 10.2Z"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+</svg>
+<a href="#demo" class="skip">跳到案例</a>
 <main>
-<header><div><h1>Deep Research Agent <span> / 项目地图</span></h1><p>OpenCamp 项目二　·　Python　·　CNB 研究员 NPC</p></div>
-<div class="right"><button type="button" id="print">打印</button><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/issues/3">查看演示 ↗</a></div></header>
-<section>
-<div class="station"><h2>研究起点</h2><small>一次真实追问</small></div>
-<div class="body"><h3>PR 还没合并，研究员读到的是哪一版 Wiki？</h3>
-<p>研究员运行默认分支上的代码，但按 PR 源提交读取首页和证据文件。首次回答只找到了触发配置和源提交变量。修复检索后，同一个问题的回答补齐了读取过程和对应的源码行。</p>
-<div class="demo"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/5#comment-2132782630219636736">第一次回答 · 3/8 项</a><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/5#comment-2132804258211127296">修复后回答 · 8/8 项</a><small>同一问题，逐项检查文字与引文</small></div></div></section>
-<section><div class="station"><h2>研究流程</h2><small>点选查看各步</small></div>
-<div class="body" id="flow"><div class="tabs" role="group" aria-label="选择研究阶段">
-<button type="button" aria-pressed="true" aria-controls="plan"><small>01　Planner</small>拆分问题</button>
-<button type="button" aria-pressed="false" aria-controls="read"><small>02　Researcher</small>多源检索</button>
-<button type="button" aria-pressed="false" aria-controls="review"><small>03　Reflector</small>检查缺口</button>
-<button type="button" aria-pressed="false" aria-controls="write"><small>04　Writer</small>撰写结论</button>
+<header>
+  <div class="mast">
+    <div class="brand">
+      <svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#125caa"/>
+        <path d="m6 21 8-11 6 11 6-11" stroke="#c6ebff" stroke-width="2" stroke-linecap="round"/>
+        <g fill="white"><circle cx="6" cy="21" r="2.4"/><circle cx="14" cy="10" r="2.6"/><circle cx="20" cy="21" r="2.5"/></g>
+        <circle cx="26" cy="10" r="2.6" fill="#65f0d0"/>
+      </svg>
+      OpenCamp <span>项目二</span><span>项目地图</span>
+    </div>
+    <nav aria-label="页面操作">
+      <a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent">项目仓库 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button id="print" type="button" aria-label="打印项目地图" title="打印两个案例与评测摘要"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg><span>打印摘要</span></button>
+      <button id="theme" type="button" aria-label="切换配色"><svg class="ico" aria-hidden="true"><use href="#i-dark"/></svg></button>
+    </nav>
+  </div>
+  <div class="hero">
+    <div class="intro">
+      <h1>Deep Research Agent</h1>
+      <p>在 CNB 的 Issue 或 PR 里提问，从研究报告和仓库 Wiki 追溯到原文。</p>
+    </div>
+    <div class="figures">
+    <dl class="metrics" aria-label="本项目的离线评测与校订版 Wiki">
+      <div><dt>评测题目</dt><dd>21</dd></div>
+      <div><dt>Wiki 页面</dt><dd>4</dd></div>
+      <div><dt>Wiki 结论</dt><dd>36</dd></div>
+      <div><dt>源码引文</dt><dd>133</dd></div>
+    </dl>
+    <p class="edition">离线校订版 Wiki · 源码 <code>6b2f73ce</code></p>
+    </div>
+  </div>
+</header>
+
+<div class="rail">
+<section id="demo" class="track current">
+  <div class="station"><h2>真实案例</h2><small>选择研究任务</small></div>
+  <div class="body">
+    <div class="switch" role="group" aria-label="选择研究案例">
+      <button type="button" data-show="report" aria-controls="story-report journey-report" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>研究报告</button>
+      <button type="button" data-show="wiki" aria-controls="story-wiki journey-wiki" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>DeepWiki</button>
+    </div>
+    <div id="stories" aria-live="polite">
+      <article id="story-report" data-story="report">
+        <div class="brief">
+          <a class="origin" href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/issues/1">Issue #1 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h3>Reflection 在什么条件下停止补查？</h3>
+          <p>课程示例在评审通过时提前返回答案。若一直未通过，达到轮数上限后就返回当时的答案。</p>
+        </div>
+        <div class="excerpt">
+          <a href="https://cnb.cool/opencamp/learning-agent/vibe-agent-course/-/blob/51059e38b997516347f462886daac94c513842d1/03-agent-patterns/lecture/12-reflection.md">第 12 节讲义 · 证据 s4 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div><span>上限</span><code>最多评审 max_rounds 轮</code></div>
+          <div><span>通过</span><code>评审通过即返回当前答案</code></div>
+        </div>
+      </article>
+      <article id="story-wiki" data-story="wiki">
+        <div class="brief">
+          <a class="origin" href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/issues/3">Issue #3 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <h3>如何更新 Wiki，更新后能看到什么？</h3>
+          <p>勾选「替我上班」，向研究员发送 <code>/wiki 更新</code>。研究员在原讨论中回复 PR、Wiki 预览和证据链接。合并后可继续追问。</p>
+        </div>
+        <div class="excerpt">
+          <a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6e9909af1401c18441c4ce8ca751f17004e6d22d/README.md#L99-L104">演示版 README · 6e9909af <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div><span>L99</span>从角色列表选择研究员，勾选「替我上班」</div>
+          <div><span>L104</span>在原 Issue 回复 Wiki PR、预览和证据链接</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="journey" id="journey-report" data-story="report">
+<section class="track process">
+<div class="station"><h2>工作流程</h2><small>点选各个阶段</small></div>
+<div class="body">
+  <div class="stages" role="group" aria-label="研究报告的工作阶段">
+    <button type="button" id="t-report1" aria-controls="p-report1" aria-pressed="true"><span class="dot">1</span><span>拆分问题<small>Planner</small></span></button>
+<button type="button" id="t-report2" aria-controls="p-report2" aria-pressed="false"><span class="dot">2</span><span>检索资料<small>Researcher</small></span></button>
+<button type="button" id="t-report3" aria-controls="p-report3" aria-pressed="false"><span class="dot">3</span><span>检查缺口<small>Reflector</small></span></button>
+<button type="button" id="t-report4" aria-controls="p-report4" aria-pressed="false"><span class="dot">4</span><span>撰写结论<small>Writer</small></span></button>
+  </div>
+  <div class="panels" aria-live="polite">
+    <div class="step" id="p-report1" role="group" aria-labelledby="t-report1"><h3>1　拆分问题</h3><dl><div><dt>输入</dt><dd>课程示例在什么情况下停止补查？</dd></div><div><dt>处理</dt><dd>选用课程知识库。保留完整问题，要求用讲义原文回答。</dd></div><div><dt>输出</dt><dd>1 个研究任务，检索重点是退出条件。</dd></div></dl></div>
+<div class="step" id="p-report2" role="group" aria-labelledby="t-report2"><h3>2　检索资料</h3><dl><div><dt>输入</dt><dd>规划器选定的任务和检索词。</dd></div><div><dt>处理</dt><dd>检索课程知识库，保留每段正文、原始链接和证据编号。</dd></div><div><dt>输出</dt><dd>两次检索共留下 5 段材料。关键依据来自第 12 节讲义 <code>s4</code>。</dd></div></dl></div>
+<div class="step" id="p-report3" role="group" aria-labelledby="t-report3"><h3>3　检查缺口</h3><dl><div><dt>输入</dt><dd>当前证据已说明评审通过和轮数上限。</dd></div><div><dt>处理</dt><dd>检查讲义是否另有质量阈值，并区分已证实的条件与资料未提及的条件。</dd></div><div><dt>输出</dt><dd>现有片段未规定其他阈值，报告明确保留了这一限制。</dd></div></dl></div>
+<div class="step" id="p-report4" role="group" aria-labelledby="t-report4"><h3>4　撰写结论</h3><dl><div><dt>输入</dt><dd>研究任务、5 段材料和待核实的问题。</dd></div><div><dt>处理</dt><dd>逐条核对原文，将结论关联到证据编号，另存本次研究的材料。</dd></div><div><dt>输出</dt><dd>4 条结论写入报告，Markdown 和证据 JSON 随 PR #2 提交。</dd></div></dl></div>
+  </div>
+  <p class="caption">本例记录 PR #2 的历史流程。新版研究报告只附结论、待核实项、引用来源和必要短引。</p>
 </div>
-<div aria-live="polite">
-<div class="step" id="plan"><b>规划</b>以“Reflection 在什么条件下停止补查”为例，先判断这是课程知识问题，再为它选择知识库和检索词。复杂任务可拆成 1 至 4 个子问题。</div>
-<div class="step" id="read"><b>取证</b>保留课程段落及原始链接。需要解释代码时读取固定提交的文件，查公开信息时检索网页摘要。每轮网页或知识库查询最多取三条结果。</div>
-<div class="step" id="review"><b>补查</b>假设已有材料只提到通过评审即可停止，还缺少轮数上限，就带着这个问题继续查。证据充分、达到上限或没有新信息时停止，并记录未解决的问题。</div>
-<div class="step" id="write"><b>交付</b>把每个结论对应到实际读取的原文。Markdown 方便阅读，独立 JSON 保存任务、材料、引文和剩余疑问，便于回看。</div>
-</div></div></section>
-<section><div class="station"><h2>实际产物</h2><small>点击核对原文</small></div>
-<div class="body pair"><div class="output"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/main/reports/reflection-kb.md">研究报告 ↗</a><p>沿引文跳回课程原文，核对评审通过和达到轮数上限这两种停止条件。</p></div>
-<div class="output"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/main/wiki/index.md">仓库 Wiki ↗</a><p>从概览进入架构、核心模块或执行流程，再沿源码链接检查具体实现。</p></div></div></section>
-<section class="active"><div class="station"><h2>验证结果</h2><small>本地对照实验</small></div>
-<div class="body"><h3>模型收到的材料里，能找到多少目标代码？</h3>
-<p>固定 PR #5 的证据，回放 13 道题。24 个不同的目标位置在不同题目中共被检查 55 次。两组数据分别衡量检索和选材，不代表回答准确率。</p>
-<div class="pair figures">
-<div class="chart"><h3>检索命中 · 同一存档</h3><div class="value">81.8% <em>增加 3 次命中</em></div>
-<div class="bar">基线<i style="--width:76.36%"></i><strong>42/55</strong></div>
-<div class="bar after">优化<i style="--width:81.82%"></i><strong>45/55</strong></div></div>
-<div class="chart"><h3>首读覆盖 · 选材模拟</h3><div class="value">24/24 <em>新增 5 个位置</em></div>
-<div class="bar">基线<i style="--width:79.17%"></i><strong>19/24</strong></div>
-<div class="bar after">优化<i style="--width:100%"></i><strong>24/24</strong></div></div>
+</section>
+<section class="track delivery">
+<div class="station"><h2>交付成果</h2><small>历史演示与来源</small></div>
+<div class="body files">
+  <a class="file" href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/49f4dd223e32d09cea14876955db61ba91abc32a/reports/issues/1/0/report.md"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span>研究报告<small>Markdown · 4 条结论</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="file" href="https://cnb.cool/opencamp/learning-agent/vibe-agent-course/-/blob/51059e38b997516347f462886daac94c513842d1/03-agent-patterns/lecture/12-reflection.md"><svg class="ico" aria-hidden="true"><use href="#i-json"/></svg><span>课程讲义<small>第 12 节 · 引用来源 s4</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="file" href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/2"><svg class="ico" aria-hidden="true"><use href="#i-pr"/></svg><span>报告 PR #2<small>查看提交与讨论</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </div>
-<details id="cases"><summary>查看 13 道题的原文和漏检原因</summary>
-<div class="tools"><label><input type="checkbox" id="filter"> 只看仍有漏检的题目</label><span id="count" aria-live="polite">13 题 · 基线 → 优化</span></div>
-<details class="case" data-miss="0"><summary><span>01</span>触发与 PR 预览<b>8/8 → 8/8</b></summary><p>Issue 和 PR 的评论分别通过什么事件触发研究员？在这个尚未合并的 PR 里，研究员如何读取新版 Wiki，为什么不会读到 main 上的旧版？请引用 .cnb.yml 和 agent/issue_npc.py 的源码行号。</p><p>本题全部目标片段都已进入上下文。</p></details>
-<details class="case" data-miss="1"><summary><span>02</span>预览分支选择<b>5/6 → 5/6</b></summary><p>我在 PR 里问 Wiki，程序读的是哪个分支的文档？请说明怎么选取并加载首页和证据。</p><p>已存档但未召回的内容包括PR 源提交变量。</p></details>
-<details class="case" data-miss="1"><summary><span>03</span>未合并文档定位<b>4/6 → 5/6</b></summary><p>合并请求还没合入，机器人怎样找到这次预览的知识库首页和对应证据？</p><p>已存档但未召回的内容包括PR 源提交变量。</p></details>
-<details class="case" data-miss="0"><summary><span>04</span>临时目录<b>5/6 → 6/6</b></summary><p>在 agent/issue_npc.py 中，提问时如何决定使用本地还是临时目录？怎样从源提交读取文档？</p><p>本题全部目标片段都已进入上下文。</p></details>
-<details class="case" data-miss="0"><summary><span>05</span>预览函数调用链<b>6/6 → 6/6</b></summary><p>请沿调用链说明 pr_wiki 是在哪个分支调用的，它怎样读取 index.md 和 evidence.json？</p><p>本题全部目标片段都已进入上下文。</p></details>
-<details class="case" data-miss="1"><summary><span>06</span>研究任务分发<b>2/3 → 2/3</b></summary><p>agent/reflector.py 的 run_research 如何将网页和知识库任务交给 investigate_search，并将结果送给报告生成函数？</p><p>未存档的内容包括任务分发调用。</p></details>
-<details class="case" data-miss="0"><summary><span>07</span>切换检索来源<b>3/3 → 3/3</b></summary><p>agent/researcher.py 的 investigate_search 如何选用知识库和网页检索，每次取几条？</p><p>本题全部目标片段都已进入上下文。</p></details>
-<details class="case" data-miss="0"><summary><span>08</span>去重与停止补查<b>1/2 → 2/2</b></summary><p>agent/researcher.py 如何去重，什么情况下停止补查？</p><p>本题全部目标片段都已进入上下文。</p></details>
-<details class="case" data-miss="0"><summary><span>09</span>规划参数校验<b>2/2 → 2/2</b></summary><p>agent/planner.py 里 plan_research 怎样拒绝非法来源和没有检索词的任务？</p><p>本题全部目标片段都已进入上下文。</p></details>
-<details class="case" data-miss="2"><summary><span>10</span>报告证据写入<b>0/2 → 0/2</b></summary><p>agent/writer.py 的 write_report_bundle 怎样保留任务和证据并将快照写入文件？</p><p>未存档的内容包括写入证据快照、任务记录。</p></details>
-<details class="case" data-miss="2"><summary><span>11</span>工具异常<b>0/2 → 0/2</b></summary><p>tools/web_search.py 的 web_search 和 tools/kb_search.py 的 kb_search 遇到服务限流和 CLI 超时分别怎么处理？</p><p>未存档的内容包括网页限流处理、知识库超时处理。</p></details>
-<details class="case" data-miss="0"><summary><span>12</span>重复更新<b>2/2 → 2/2</b></summary><p>agent/issue_npc.py 里 update_wiki 如何固定生成的版本，重试为什么会复用已经存在的分支？</p><p>本题全部目标片段都已进入上下文。</p></details>
-<details class="case" data-miss="3"><summary><span>13</span>跨模块取证<b>4/7 → 4/7</b></summary><p>请沿源代码说明 agent/reflector.py 如何把网页或知识库子问题交给 agent/researcher.py，后者如何选择检索工具、去重，并把证据交给 Writer？请标注行号。</p><p>未存档的内容包括任务分发调用、写入证据快照。已存档但未召回的内容包括按来源和内容去重。</p></details>
-</details></div></section>
-<section><div class="station"><h2>下一步</h2><small>剩余 10 次漏检</small></div><div class="body">
-<div class="note"><b>7 次缺少材料</b>　生成下一版 Wiki 时，核对任务分发、报告写入和工具异常处理的源码是否已存档。<br><b>3 次已有材料</b>　检查不同问法下，源提交变量和去重逻辑能否被检索到。</div>
-</div></section>
-<footer><span>离线可用 · 打开仓库与公开演示需要联网</span><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/main/docs/RESULTS.md">评测方法和证据来源 ↗</a><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent">项目仓库 ↗</a></footer>
+</section>
+</div>
+
+<div class="journey" id="journey-wiki" data-story="wiki">
+<section class="track process">
+<div class="station"><h2>工作流程</h2><small>点选各个阶段</small></div>
+<div class="body">
+  <div class="stages" role="group" aria-label="仓库 Wiki的工作阶段">
+    <button type="button" id="t-wiki1" aria-controls="p-wiki1" aria-pressed="true"><span class="dot">1</span><span>固定版本<small>update_wiki</small></span></button>
+<button type="button" id="t-wiki2" aria-controls="p-wiki2" aria-pressed="false"><span class="dot">2</span><span>生成页面<small>generate_wiki</small></span></button>
+<button type="button" id="t-wiki3" aria-controls="p-wiki3" aria-pressed="false"><span class="dot">3</span><span>提交审阅<small>update_wiki</small></span></button>
+<button type="button" id="t-wiki4" aria-controls="p-wiki4" aria-pressed="false"><span class="dot">4</span><span>继续追问<small>ask_wiki</small></span></button>
+  </div>
+  <div class="panels" aria-live="polite">
+    <div class="step" id="p-wiki1" role="group" aria-labelledby="t-wiki1"><h3>1　固定版本</h3><dl><div><dt>输入</dt><dd>在 Issue 提及研究员，勾选「替我上班」并发送 <code>/wiki 更新</code>。</dd></div><div><dt>处理</dt><dd>先固定默认分支的一次提交，再由 <code>plan_wiki</code> 根据该版文件清单规划四个专题。</dd></div><div><dt>输出</dt><dd>这次演示使用源码 <code>6e9909af</code>，后续引用都指向该版本。</dd></div></dl></div>
+<div class="step" id="p-wiki2" role="group" aria-labelledby="t-wiki2"><h3>2　生成页面</h3><dl><div><dt>输入</dt><dd>固定版本的仓库清单和四个专题。</dd></div><div><dt>处理</dt><dd>逐页阅读代码，检查证据缺口，按需补查。将引用定位到原文行。</dd></div><div><dt>输出</dt><dd>概览、架构、核心模块、执行流程四页，共用一份证据存档。</dd></div></dl></div>
+<div class="step" id="p-wiki3" role="group" aria-labelledby="t-wiki3"><h3>3　提交审阅</h3><dl><div><dt>输入</dt><dd>Wiki 首页、四个专题和证据 JSON。</dd></div><div><dt>处理</dt><dd>把文件提交到独立分支，创建合并请求，并在原 Issue 回复链接。</dd></div><div><dt>输出</dt><dd>PR #4、Wiki 首页与证据链接。由维护者审阅并合并。</dd></div></dl></div>
+<div class="step" id="p-wiki4" role="group" aria-labelledby="t-wiki4"><h3>4　继续追问</h3><dl><div><dt>输入</dt><dd>合并后，在原 Issue 追问更新时会返回哪些链接。</dd></div><div><dt>处理</dt><dd>从已发布的首页读取指定存档，定位到该版 README 的说明。</dd></div><div><dt>输出</dt><dd>回答引用 README 第 99、104 行，列出 PR、预览和证据链接。</dd></div></dl></div>
+  </div>
+  <p class="caption">本例记录 PR #4 的历史流程。Wiki 证据保存本仓库的源码片段，供后续追问。</p>
+</div>
+</section>
+<section class="track delivery">
+<div class="station"><h2>交付成果</h2><small>本次演示原件</small></div>
+<div class="body files">
+  <a class="file" href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/ee9f1b7b5250f4e374a3d8a1baf8fea7338fb7e1/wiki/index.md"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>演示版 Wiki<small>4 个专题 · 6e9909af</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="file" href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/ee9f1b7b5250f4e374a3d8a1baf8fea7338fb7e1/wiki/editions/6e9909af1401-37de69469c80/evidence.json"><svg class="ico" aria-hidden="true"><use href="#i-json"/></svg><span>证据 JSON<small>对应本次 Wiki 更新</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<a class="file" href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/4"><svg class="ico" aria-hidden="true"><use href="#i-pr"/></svg><span>更新 PR #4<small>已合并 · 查看改动</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</div>
+</section>
+</div>
+</div>
+
+<div class="rail audit">
+<section class="track improvement" id="improve">
+  <div class="station"><h2>检索改进</h2><small>两种漏检原因</small></div>
+  <div class="body">
+    <h3>代码没找到，还是没存下来？</h3>
+    <p class="intro-note">对照原版、只换检索、再换存档三轮结果。每组数字表示命中的源码片段数与目标数。</p>
+    <div class="examples">
+      <details class="compare" open>
+<summary><span>最多拆几个子问题，能否重复？</span><b>0/2 → 2/2 → 2/2</b></summary>
+<div class="explain"><p><b>原因</b>两条判断都已存档，但原版未用这句中文问法找到对应代码。</p><p><b>改动</b>把“规划”“子问题”等词与代码标识符关联。固定同一份存档，找到数量上限和去重判断。</p></div>
+<div class="source"><div class="filename">agent/planner.py</div><div class="line"><span>L81</span><code>if not isinstance(tasks, list) or not 1 &lt;= len(tasks) &lt;= 4:</code></div><div class="line"><span>L92</span><code>if not isinstance(query, str) or not query.strip() or query.strip() in queries:</code></div></div>
+<a class="locate" href="#q-plan-size">查看这道题的三轮结果 ↓</a>
+</details>
+      <details class="compare">
+<summary><span>文件多大时跳过，目录多大时需要缩小范围？</span><b>0/2 → 0/2 → 2/2</b></summary>
+<div class="explain"><p><b>原因</b>原存档没有收录目录筛选代码。仅改检索策略，仍然找不到这两处判断。</p><p><b>改动</b>校订 Wiki 时补存直接依赖。新版存档包含文件大小和候选路径上限。</p></div>
+<div class="source"><div class="filename">tools/repo_list.py</div><div class="line"><span>L69</span><code>if mode not in {b"100644", b"100755"} or not 0 &lt; int(size) &lt;= 1024 * 1024:</code></div><div class="line"><span>L91</span><code>if len(paths) &gt; 600 or sum(map(len, paths)) &gt; 48000:</code></div></div>
+<a class="locate" href="#q-inventory">查看这道题的三轮结果 ↓</a>
+</details>
+    </div>
+    <details class="live">
+      <summary>PR 未合并时，读的是哪一版 Wiki？<small>PR #5 真实追问</small></summary>
+      <p>程序运行在默认分支上，通过 <code>pr_wiki</code> 读取 PR 源提交中的首页和证据。首次回答只找到触发事件和提交变量，修复后的回答补齐了读取过程与对应源码行。</p>
+      <div class="links"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/5#comment-2132782630219636736">第一次回答 · 3/8 项 ↗</a><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/5#comment-2132804258211127296">修复后回答 · 8/8 项 ↗</a></div>
+      <p class="caption">这是一道题的两次历史回答，按文字和引文逐项核对。第二次可能带有上轮上下文，与下方离线检索评测分开计量。</p>
+    </details>
+  </div>
+</section>
+<section class="track" id="evaluation">
+  <div class="station"><h2>离线评测</h2><small>21 题 · 三轮回放</small></div>
+  <div class="body">
+    <h3>固定同一份存档，多找到 10 处源码</h3>
+    <p class="intro-note">8 道不带文件名的提问，命中数从 <strong>5/17</strong> 提升到 <strong>15/17</strong>。前两轮都用 <a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/pulls/6">PR #6</a> 的证据。第三轮换用校订版 Wiki，补存目录筛选代码后达到 <strong>17/17</strong>。</p>
+    <div class="charts">
+      <div class="chart" id="natural"><h3>8 题 · 不提示文件名</h3><div class="bar base"><span>原版</span><i aria-hidden="true" style="--pct:29.41%"></i><b>5/17</b></div><div class="bar rank"><span>只换检索</span><i aria-hidden="true" style="--pct:88.24%"></i><b>15/17</b></div><div class="bar full"><span>再换存档</span><i aria-hidden="true" style="--pct:100.00%"></i><b>17/17</b></div></div>
+      <div class="chart" id="regression"><h3>13 题 · 原有回归题</h3><div class="bar base"><span>原版</span><i aria-hidden="true" style="--pct:98.18%"></i><b>54/55</b></div><div class="bar rank"><span>只换检索</span><i aria-hidden="true" style="--pct:100.00%"></i><b>55/55</b></div><div class="bar full"><span>再换存档</span><i aria-hidden="true" style="--pct:100.00%"></i><b>55/55</b></div></div>
+    </div>
+    <div class="variants">
+      <span>同 8 题换成口语问法 <b>7/17 → 15/17 → 17/17</b></span>
+      <span>给出文件路径 <b>13/17 → 15/17 → 17/17</b></span>
+    </div>
+    <p class="caption">同一题的变体不重复计入题数。题目参与过调试，结果只衡量检索覆盖，不能据此推算模型回答准确率。</p>
+    <details id="cases">
+      <summary>逐题核对问题与源码 <small>21 题</small></summary>
+      <div class="tools">
+        <label><input type="checkbox" id="filter">只看原版漏检</label>
+        <span id="count" aria-live="polite">全部 21 题</span>
+        <button type="button" id="fold">收起题目</button>
+      </div>
+      <p class="caption">原版 → 只换检索 → 再换存档。以下摘录来自校订版对应的源码 <code>6b2f73ce</code>，点击行号可在 CNB 查看上下文。</p>
+      <div class="group">
+<h3>自然语言追问</h3>
+<details class="case" data-key="plan-size" data-miss="2" id="q-plan-size">
+<summary><span>01</span>子问题数量与去重<b>0/2 → 2/2 → 2/2</b></summary>
+<p>规划时最多拆几个子问题？相同的子问题会被接受吗？</p><p class="alt"><b>换种问法</b>　能一次安排五个研究任务吗？同一句话提交两遍会怎样？<br/>口语改写　0/2 → 2/2 → 2/2　·　附文件路径　2/2 → 2/2 → 2/2</p>
+<p>原版已有证据，检索时漏掉 2 处目标。更换检索后已找到。</p>
+<div class="source">
+<div class="filename">agent/planner.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/planner.py#L81" aria-label="在 CNB 查看 agent/planner.py 第 81 行">L81 ↗</a><code>if not isinstance(tasks, list) or not 1 &lt;= len(tasks) &lt;= 4:</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/planner.py#L92" aria-label="在 CNB 查看 agent/planner.py 第 92 行">L92 ↗</a><code>if not isinstance(query, str) or not query.strip() or query.strip() in queries:</code></div>
+</div>
+</details>
+<details class="case" data-key="auto-directory" data-miss="1" id="q-auto-directory">
+<summary><span>02</span>读取仓库目录的时机<b>1/2 → 2/2 → 2/2</b></summary>
+<p>自动模式 auto 和 repo 研究模式分别什么时候需要读取仓库目录？</p><p class="alt"><b>换种问法</b>　我只想查网页，程序会先去拉取项目清单吗？如果指定只看仓库呢？<br/>口语改写　1/2 → 2/2 → 2/2　·　附文件路径　2/2 → 2/2 → 2/2</p>
+<p>原版已有证据，检索时漏掉 1 处目标。更换检索后已找到。</p>
+<div class="source">
+<div class="filename">agent/reflector.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/reflector.py#L131" aria-label="在 CNB 查看 agent/reflector.py 第 131 行">L131 ↗</a><code>paths = inventory()[2] if source_mode == "repo" else None</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/reflector.py#L151" aria-label="在 CNB 查看 agent/reflector.py 第 151 行">L151 ↗</a><code>_, _, paths = inventory()</code></div>
+</div>
+</details>
+<details class="case" data-key="long-code" data-miss="0" id="q-long-code">
+<summary><span>03</span>长文件截取<b>2/2 → 2/2 → 2/2</b></summary>
+<p>通用研究读到很长的源码文件会截断吗？开头和结尾各保留多少？</p><p class="alt"><b>换种问法</b>　碰到特别长的源文件，送给大模型的是全文还是其中两段？分界在哪里？<br/>口语改写　2/2 → 2/2 → 2/2　·　附文件路径　2/2 → 2/2 → 2/2</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/reflector.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/reflector.py#L139" aria-label="在 CNB 查看 agent/reflector.py 第 139 行">L139 ↗</a><code>if len(content) &gt; 12000:</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/reflector.py#L141" aria-label="在 CNB 查看 agent/reflector.py 第 141 行">L141 ↗</a><code>document = {**document, "content": content[:8000] + "\n[… 中段省略 …]\n" + content[-4000:]}</code></div>
+</div>
+</details>
+<details class="case" data-key="threshold" data-miss="2" id="q-threshold">
+<summary><span>04</span>知识库相关性阈值<b>0/2 → 2/2 → 2/2</b></summary>
+<p>课程知识库检索的默认相似度阈值是多少？低分片段在哪里被过滤？</p><p class="alt"><b>换种问法</b>　知识库给出的相关性很低时怎么处理？没设置最低分会用多少？<br/>口语改写　2/2 → 2/2 → 2/2　·　附文件路径　2/2 → 2/2 → 2/2</p>
+<p>原版已有证据，检索时漏掉 2 处目标。更换检索后已找到。</p>
+<div class="source">
+<div class="filename">tools/kb_search.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tools/kb_search.py#L26" aria-label="在 CNB 查看 tools/kb_search.py 第 26 行">L26 ↗</a><code>if score &lt; threshold:</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tools/kb_search.py#L44" aria-label="在 CNB 查看 tools/kb_search.py 第 44 行">L44 ↗</a><code>def kb_search(query, *, repo=COURSE_REPO, top_k=5, score_threshold=0.0):</code></div>
+</div>
+</details>
+<details class="case" data-key="model" data-miss="1" id="q-model">
+<summary><span>05</span>模型与超时<b>1/2 → 2/2 → 2/2</b></summary>
+<p>没指定模型时用哪个模型？请求超时时间默认多少秒？</p><p class="alt"><b>换种问法</b>　如果不设置任何环境变量，研究员用什么大模型，最长会等多少秒？<br/>口语改写　1/2 → 2/2 → 2/2　·　附文件路径　2/2 → 2/2 → 2/2</p>
+<p>原版漏掉 1 处，换检索后找齐。这里问的是默认模型和 SDK 超时设置。未配置凭据时无法调用，60 秒也不代表整次研究的用时上限。</p>
+<div class="source">
+<div class="filename">agent/course_llm.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/course_llm.py#L54" aria-label="在 CNB 查看 agent/course_llm.py 第 54 行">L54 ↗</a><code>return os.environ.get("MODEL_ID", "deepseek-v4.1-flash")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/course_llm.py#L64" aria-label="在 CNB 查看 agent/course_llm.py 第 64 行">L64 ↗</a><code>timeout=int(os.environ.get("LLM_TIMEOUT", "60")),</code></div>
+</div>
+</details>
+<details class="case" data-key="retry" data-miss="2" id="q-retry">
+<summary><span>06</span>识别重复评论<b>0/2 → 2/2 → 2/2</b></summary>
+<p>同一条评论被重复触发时，研究员怎么确认之前已经回复过？</p><p class="alt"><b>换种问法</b>　同一条 Issue 留言触发了两遍，机器人靠什么识别自己发过的答复？<br/>口语改写　0/2 → 2/2 → 2/2　·　附文件路径　0/2 → 2/2 → 2/2</p>
+<p>原版已有证据，检索时漏掉 2 处目标。更换检索后已找到。</p>
+<div class="source">
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L306" aria-label="在 CNB 查看 agent/issue_npc.py 第 306 行">L306 ↗</a><code>if not author.get("is_npc") or author.get("username", "").casefold() != f"{repo}(研究员)":</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L309" aria-label="在 CNB 查看 agent/issue_npc.py 第 309 行">L309 ↗</a><code>if body.endswith(marker):</code></div>
+</div>
+</details>
+<details class="case" data-key="compress" data-miss="2" id="q-compress">
+<summary><span>07</span>证据压缩与分段<b>1/3 → 3/3 → 3/3</b></summary>
+<p>只读模式下证据 JSON 太大怎么办？什么时候压缩，压缩后如何分段？</p><p class="alt"><b>换种问法</b>　研究员没有写权限，证据太长发不下，一条消息能装多少？怎样拆开？<br/>口语改写　1/3 → 3/3 → 3/3　·　附文件路径　3/3 → 3/3 → 3/3</p>
+<p>原版已有证据，检索时漏掉 2 处目标。更换检索后已找到。</p>
+<div class="source">
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L198" aria-label="在 CNB 查看 agent/issue_npc.py 第 198 行">L198 ↗</a><code>if len(raw) &lt;= 11000:</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L203" aria-label="在 CNB 查看 agent/issue_npc.py 第 203 行">L203 ↗</a><code>encoded = base64.b64encode(gzip.compress(raw, mtime=0)).decode()</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L204" aria-label="在 CNB 查看 agent/issue_npc.py 第 204 行">L204 ↗</a><code>payloads = [("text", encoded[i:i + 14000]) for i in range(0, len(encoded), 14000)]</code></div>
+</div>
+</details>
+<details class="case" data-key="inventory" data-miss="2" id="q-inventory">
+<summary><span>08</span>文件大小和清单限制<b>0/2 → 0/2 → 2/2</b></summary>
+<p>筛选仓库文件时单个文件多大就会跳过？候选文件超过多少个会要求缩小范围？</p><p class="alt"><b>换种问法</b>　仓库里有几百个文件和一些很大的文件，哪些会忽略，什么时候必须指定子目录？<br/>口语改写　0/2 → 0/2 → 2/2　·　附文件路径　0/2 → 0/2 → 2/2</p>
+<p>原存档没有收录对应的目录筛选文件。校订版已补存直接依赖。</p>
+<div class="source">
+<div class="filename">tools/repo_list.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tools/repo_list.py#L69" aria-label="在 CNB 查看 tools/repo_list.py 第 69 行">L69 ↗</a><code>if mode not in {b"100644", b"100755"} or not 0 &lt; int(size) &lt;= 1024 * 1024:</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tools/repo_list.py#L91" aria-label="在 CNB 查看 tools/repo_list.py 第 91 行">L91 ↗</a><code>if len(paths) &gt; 600 or sum(map(len, paths)) &gt; 48000:</code></div>
+</div>
+</details>
+</div>
+<div class="group">
+<h3>原有回归题</h3>
+<details class="case" data-key="pr-events" data-miss="0" id="q-pr-events">
+<summary><span>01</span>评论触发与 PR 预览<b>8/8 → 8/8 → 8/8</b></summary>
+<p>Issue 和 PR 的评论分别通过什么事件触发研究员？在这个尚未合并的 PR 里，研究员如何读取新版 Wiki，为什么不会读到 main 上的旧版？请引用 .cnb.yml 和 agent/issue_npc.py 的源码行号。</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">.cnb.yml</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/.cnb.yml#L2" aria-label="在 CNB 查看 .cnb.yml 第 2 行">L2 ↗</a><code>issue.comment@npc: &amp;research</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/.cnb.yml#L24" aria-label="在 CNB 查看 .cnb.yml 第 24 行">L24 ↗</a><code>pull_request.comment@npc: *research</code></div>
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L60" aria-label="在 CNB 查看 agent/issue_npc.py 第 60 行">L60 ↗</a><code>revision = env.get("CNB_PULL_REQUEST_SHA")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L265" aria-label="在 CNB 查看 agent/issue_npc.py 第 265 行">L265 ↗</a><code>def pr_wiki(repo, revision, temp):</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L276" aria-label="在 CNB 查看 agent/issue_npc.py 第 276 行">L276 ↗</a><code>index = command(*git, f"{revision}:wiki/index.md", check=False)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L283" aria-label="在 CNB 查看 agent/issue_npc.py 第 283 行">L283 ↗</a><code>evidence = command(*git, f"{revision}:wiki/{relative}")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L336" aria-label="在 CNB 查看 agent/issue_npc.py 第 336 行">L336 ↗</a><code>root = pr_wiki(repo, revision, temp) if pull else Path("wiki")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L344" aria-label="在 CNB 查看 agent/issue_npc.py 第 344 行">L344 ↗</a><code>answer = ask_wiki(followup, root=root, previous=previous, wiki_url=base)</code></div>
+</div>
+</details>
+<details class="case" data-key="pr-branch" data-miss="0" id="q-pr-branch">
+<summary><span>02</span>分支与版本选择<b>6/6 → 6/6 → 6/6</b></summary>
+<p>我在 PR 里问 Wiki，程序读的是哪个分支的文档？请说明怎么选取并加载首页和证据。</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L60" aria-label="在 CNB 查看 agent/issue_npc.py 第 60 行">L60 ↗</a><code>revision = env.get("CNB_PULL_REQUEST_SHA")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L265" aria-label="在 CNB 查看 agent/issue_npc.py 第 265 行">L265 ↗</a><code>def pr_wiki(repo, revision, temp):</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L276" aria-label="在 CNB 查看 agent/issue_npc.py 第 276 行">L276 ↗</a><code>index = command(*git, f"{revision}:wiki/index.md", check=False)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L283" aria-label="在 CNB 查看 agent/issue_npc.py 第 283 行">L283 ↗</a><code>evidence = command(*git, f"{revision}:wiki/{relative}")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L336" aria-label="在 CNB 查看 agent/issue_npc.py 第 336 行">L336 ↗</a><code>root = pr_wiki(repo, revision, temp) if pull else Path("wiki")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L344" aria-label="在 CNB 查看 agent/issue_npc.py 第 344 行">L344 ↗</a><code>answer = ask_wiki(followup, root=root, previous=previous, wiki_url=base)</code></div>
+</div>
+</details>
+<details class="case" data-key="pr-implicit" data-miss="0" id="q-pr-implicit">
+<summary><span>03</span>未合并文档定位<b>6/6 → 6/6 → 6/6</b></summary>
+<p>合并请求还没合入，机器人怎样找到这次预览的知识库首页和对应证据？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L60" aria-label="在 CNB 查看 agent/issue_npc.py 第 60 行">L60 ↗</a><code>revision = env.get("CNB_PULL_REQUEST_SHA")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L265" aria-label="在 CNB 查看 agent/issue_npc.py 第 265 行">L265 ↗</a><code>def pr_wiki(repo, revision, temp):</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L276" aria-label="在 CNB 查看 agent/issue_npc.py 第 276 行">L276 ↗</a><code>index = command(*git, f"{revision}:wiki/index.md", check=False)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L283" aria-label="在 CNB 查看 agent/issue_npc.py 第 283 行">L283 ↗</a><code>evidence = command(*git, f"{revision}:wiki/{relative}")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L336" aria-label="在 CNB 查看 agent/issue_npc.py 第 336 行">L336 ↗</a><code>root = pr_wiki(repo, revision, temp) if pull else Path("wiki")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L344" aria-label="在 CNB 查看 agent/issue_npc.py 第 344 行">L344 ↗</a><code>answer = ask_wiki(followup, root=root, previous=previous, wiki_url=base)</code></div>
+</div>
+</details>
+<details class="case" data-key="pr-file" data-miss="0" id="q-pr-file">
+<summary><span>04</span>临时预览目录<b>6/6 → 6/6 → 6/6</b></summary>
+<p>在 agent/issue_npc.py 中，提问时如何决定使用本地还是临时目录？怎样从源提交读取文档？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L60" aria-label="在 CNB 查看 agent/issue_npc.py 第 60 行">L60 ↗</a><code>revision = env.get("CNB_PULL_REQUEST_SHA")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L265" aria-label="在 CNB 查看 agent/issue_npc.py 第 265 行">L265 ↗</a><code>def pr_wiki(repo, revision, temp):</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L276" aria-label="在 CNB 查看 agent/issue_npc.py 第 276 行">L276 ↗</a><code>index = command(*git, f"{revision}:wiki/index.md", check=False)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L283" aria-label="在 CNB 查看 agent/issue_npc.py 第 283 行">L283 ↗</a><code>evidence = command(*git, f"{revision}:wiki/{relative}")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L336" aria-label="在 CNB 查看 agent/issue_npc.py 第 336 行">L336 ↗</a><code>root = pr_wiki(repo, revision, temp) if pull else Path("wiki")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L344" aria-label="在 CNB 查看 agent/issue_npc.py 第 344 行">L344 ↗</a><code>answer = ask_wiki(followup, root=root, previous=previous, wiki_url=base)</code></div>
+</div>
+</details>
+<details class="case" data-key="pr-function" data-miss="0" id="q-pr-function">
+<summary><span>05</span>预览函数调用链<b>6/6 → 6/6 → 6/6</b></summary>
+<p>请沿调用链说明 pr_wiki 是在哪个分支调用的，它怎样读取 index.md 和 evidence.json？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L60" aria-label="在 CNB 查看 agent/issue_npc.py 第 60 行">L60 ↗</a><code>revision = env.get("CNB_PULL_REQUEST_SHA")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L265" aria-label="在 CNB 查看 agent/issue_npc.py 第 265 行">L265 ↗</a><code>def pr_wiki(repo, revision, temp):</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L276" aria-label="在 CNB 查看 agent/issue_npc.py 第 276 行">L276 ↗</a><code>index = command(*git, f"{revision}:wiki/index.md", check=False)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L283" aria-label="在 CNB 查看 agent/issue_npc.py 第 283 行">L283 ↗</a><code>evidence = command(*git, f"{revision}:wiki/{relative}")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L336" aria-label="在 CNB 查看 agent/issue_npc.py 第 336 行">L336 ↗</a><code>root = pr_wiki(repo, revision, temp) if pull else Path("wiki")</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L344" aria-label="在 CNB 查看 agent/issue_npc.py 第 344 行">L344 ↗</a><code>answer = ask_wiki(followup, root=root, previous=previous, wiki_url=base)</code></div>
+</div>
+</details>
+<details class="case" data-key="dispatch" data-miss="0" id="q-dispatch">
+<summary><span>06</span>研究任务分发<b>3/3 → 3/3 → 3/3</b></summary>
+<p>agent/reflector.py 的 run_research 如何将网页和知识库任务交给 investigate_search，并将结果送给报告生成函数？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/reflector.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/reflector.py#L148" aria-label="在 CNB 查看 agent/reflector.py 第 148 行">L148 ↗</a><code>findings.append(investigate_search(task, max_followups, choose_followup, kb_repo=kb_repo))</code></div>
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L157" aria-label="在 CNB 查看 agent/issue_npc.py 第 157 行">L157 ↗</a><code>findings = run_research(repo, question, ref=ref)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L158" aria-label="在 CNB 查看 agent/issue_npc.py 第 158 行">L158 ↗</a><code>_, evidence = write_report_bundle(question, findings, temp / "report.md")</code></div>
+</div>
+</details>
+<details class="case" data-key="search" data-miss="0" id="q-search">
+<summary><span>07</span>检索来源选择<b>3/3 → 3/3 → 3/3</b></summary>
+<p>agent/researcher.py 的 investigate_search 如何选用知识库和网页检索，每次取几条？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/researcher.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/researcher.py#L66" aria-label="在 CNB 查看 agent/researcher.py 第 66 行">L66 ↗</a><code>search = partial(kb_search, repo=kb_repo)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/researcher.py#L69" aria-label="在 CNB 查看 agent/researcher.py 第 69 行">L69 ↗</a><code>search = web_search</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/researcher.py#L84" aria-label="在 CNB 查看 agent/researcher.py 第 84 行">L84 ↗</a><code>hits = search(query, top_k=3)</code></div>
+</div>
+</details>
+<details class="case" data-key="stop" data-miss="0" id="q-stop">
+<summary><span>08</span>去重与停止补查<b>2/2 → 2/2 → 2/2</b></summary>
+<p>agent/researcher.py 如何去重，什么情况下停止补查？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/researcher.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/researcher.py#L90" aria-label="在 CNB 查看 agent/researcher.py 第 90 行">L90 ↗</a><code>key = (hit["source"], hit["content"])</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/researcher.py#L97" aria-label="在 CNB 查看 agent/researcher.py 第 97 行">L97 ↗</a><code>if not gap or depth == max_followups or " ".join(gap.casefold().split()) in searched:</code></div>
+</div>
+</details>
+<details class="case" data-key="plan" data-miss="0" id="q-plan">
+<summary><span>09</span>规划参数校验<b>2/2 → 2/2 → 2/2</b></summary>
+<p>agent/planner.py 里 plan_research 怎样拒绝非法来源和没有检索词的任务？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/planner.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/planner.py#L89" aria-label="在 CNB 查看 agent/planner.py 第 89 行">L89 ↗</a><code>if source not in ("repo", "web", "kb") or source_mode not in ("auto", source):</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/planner.py#L99" aria-label="在 CNB 查看 agent/planner.py 第 99 行">L99 ↗</a><code>raise ValueError("网页或知识库任务需要检索词")</code></div>
+</div>
+</details>
+<details class="case" data-key="write" data-miss="0" id="q-write">
+<summary><span>10</span>报告与证据保存<b>2/2 → 2/2 → 2/2</b></summary>
+<p>agent/writer.py 的 write_report_bundle 怎样保留任务和证据并将快照写入文件？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/writer.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/writer.py#L295" aria-label="在 CNB 查看 agent/writer.py 第 295 行">L295 ↗</a><code>"schema_version": 1, "question": question, "tasks": tasks,</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/writer.py#L306" aria-label="在 CNB 查看 agent/writer.py 第 306 行">L306 ↗</a><code>snapshot.replace(output.with_name(evidence_name))</code></div>
+</div>
+</details>
+<details class="case" data-key="tools" data-miss="0" id="q-tools">
+<summary><span>11</span>工具异常<b>2/2 → 2/2 → 2/2</b></summary>
+<p>tools/web_search.py 的 web_search 和 tools/kb_search.py 的 kb_search 遇到服务限流和 CLI 超时分别怎么处理？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">tools/web_search.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tools/web_search.py#L67" aria-label="在 CNB 查看 tools/web_search.py 第 67 行">L67 ↗</a><code>if error.code == 429:</code></div>
+<div class="filename">tools/kb_search.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tools/kb_search.py#L64" aria-label="在 CNB 查看 tools/kb_search.py 第 64 行">L64 ↗</a><code>except subprocess.TimeoutExpired as error:</code></div>
+</div>
+</details>
+<details class="case" data-key="update" data-miss="0" id="q-update">
+<summary><span>12</span>重复更新<b>2/2 → 2/2 → 2/2</b></summary>
+<p>agent/issue_npc.py 里 update_wiki 如何固定生成的版本，重试为什么会复用已经存在的分支？</p>
+<p>三轮均找到本题要求的所有源码片段。</p>
+<div class="source">
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L235" aria-label="在 CNB 查看 agent/issue_npc.py 第 235 行">L235 ↗</a><code>command("git", "clone", "--quiet", "--depth", "1", "--branch", branch if head else base,</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L241" aria-label="在 CNB 查看 agent/issue_npc.py 第 241 行">L241 ↗</a><code>generate_wiki(repo, wiki, ref=revision)</code></div>
+</div>
+</details>
+<details class="case" data-key="cross" data-miss="1" id="q-cross">
+<summary><span>13</span>跨模块取证<b>6/7 → 7/7 → 7/7</b></summary>
+<p>请沿源代码说明 agent/reflector.py 如何把网页或知识库子问题交给 agent/researcher.py，后者如何选择检索工具、去重，并把证据交给 Writer？请标注行号。</p>
+<p>原版找到了调用链，漏掉最后写入 JSON 快照的语句。现在会区分同名模块和真实调用。</p>
+<div class="source">
+<div class="filename">agent/reflector.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/reflector.py#L148" aria-label="在 CNB 查看 agent/reflector.py 第 148 行">L148 ↗</a><code>findings.append(investigate_search(task, max_followups, choose_followup, kb_repo=kb_repo))</code></div>
+<div class="filename">agent/researcher.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/researcher.py#L66" aria-label="在 CNB 查看 agent/researcher.py 第 66 行">L66 ↗</a><code>search = partial(kb_search, repo=kb_repo)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/researcher.py#L69" aria-label="在 CNB 查看 agent/researcher.py 第 69 行">L69 ↗</a><code>search = web_search</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/researcher.py#L90" aria-label="在 CNB 查看 agent/researcher.py 第 90 行">L90 ↗</a><code>key = (hit["source"], hit["content"])</code></div>
+<div class="filename">agent/issue_npc.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L157" aria-label="在 CNB 查看 agent/issue_npc.py 第 157 行">L157 ↗</a><code>findings = run_research(repo, question, ref=ref)</code></div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/issue_npc.py#L158" aria-label="在 CNB 查看 agent/issue_npc.py 第 158 行">L158 ↗</a><code>_, evidence = write_report_bundle(question, findings, temp / "report.md")</code></div>
+<div class="filename">agent/writer.py</div>
+<div class="line"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/agent/writer.py#L306" aria-label="在 CNB 查看 agent/writer.py 第 306 行">L306 ↗</a><code>snapshot.replace(output.with_name(evidence_name))</code></div>
+</div>
+</details>
+</div>
+    </details>
+    <div class="links footlinks">
+      <a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/149587ef3992694df5c7fc44341082590459d752/docs/RESULTS.md">评测记录 ↗</a><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/149587ef3992694df5c7fc44341082590459d752/evals/README.md">离线复测方法 ↗</a>
+      <a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/commit/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21">源码 6b2f73ce ↗</a>
+    </div>
+  </div>
+</section>
+<section class="track" id="reliability">
+  <div class="station"><h2>异常处理</h2><small>离线故障模拟</small></div>
+  <div class="body tests">
+    <details>
+      <summary>两问共用同一份材料，只回答了一问<small>保留待核实项</small></summary>
+      <p>写作模块用任务编号检查每条结论回答了哪个子问题。两问引用同一材料时，仍把未覆盖的那一问列为待核实。<a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tests/test_delivery_recovery.py#L45-L57">查看测试 ↗</a></p>
+    </details>
+    <details>
+      <summary>已有网页证据，读取仓库时超时<small>保留已有结果</small></summary>
+      <p>保留已取得的网页证据，让报告交代哪些源码问题仍缺材料。<a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tests/test_delivery_recovery.py#L58-L74">查看测试 ↗</a></p>
+    </details>
+    <details>
+      <summary>证据已发布，最终回复发送失败<small>核对后复用</small></summary>
+      <p>同一事件顺序重试时，核对历史评论和证据分片。证据完整才复用，分片缺失或损坏时可能重新研究。不同构建机同时处理时仍可能重复发布。<a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/6b2f73ce9fda3fcfdcaceb8de173bb861d76af21/tests/test_delivery_recovery.py#L90">查看测试 ↗</a></p>
+    </details>
+  </div>
+</section>
+<section class="track last">
+  <div class="station"><h2>使用边界</h2><small>版本与验证</small></div>
+  <div class="body">
+    <p><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/149587ef3992694df5c7fc44341082590459d752/wiki/index.md">校订版 Wiki</a> 基于 PR #6 离线校订，包含 4 页、36 条结论和 133 处引文。追问只能使用该版存档，未收录的代码需要更新 Wiki 后再查。引文可核对版本、行号与原文，结论仍需人工审阅。</p>
+    <p>另用 Python 标准库做独立首测。8 道可答题中有 6 道找齐依据，2 道无依据题均未取材。改动前后这组成绩相同。</p>
+  </div>
+</section>
+</div>
+<footer>
+  <span>文档与 Wiki <code>149587ef</code> · 离线可切换案例，外链需联网。</span>
+  <div class="links"><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/149587ef3992694df5c7fc44341082590459d752/docs/QUICKSTART.md">使用指南 ↗</a><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent/-/blob/149587ef3992694df5c7fc44341082590459d752/docs/ARCHITECTURE.md">系统架构 ↗</a><a href="https://cnb.cool/qzy-lab/project-2-deep-research-agent">项目仓库 ↗</a></div>
+</footer>
 </main>
 <script>
-const stages = Array.from(document.querySelectorAll('.tabs button'));
-function choose(button) {
-  for (const step of stages) {
-    step.setAttribute('aria-pressed', String(step === button));
-    document.getElementById(step.getAttribute('aria-controls')).hidden = step !== button;
+(() => {
+  const one = selector => document.querySelector(selector);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let manual = false;
+  function theme(dark) {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const control = one('#theme');
+    control.title = dark ? '切换到浅色' : '切换到深色';
+    control.setAttribute('aria-label', control.title);
+    control.querySelector('use').setAttribute('href', dark ? '#i-light' : '#i-dark');
   }
-}
-for (const stage of stages) stage.addEventListener('click', () => choose(stage));
-choose(stages[0]);
-document.getElementById('filter').addEventListener('change', event => {
-  let count = 0;
-  for (const item of document.querySelectorAll('.case')) {
-    item.hidden = event.target.checked && item.dataset.miss === '0';
-    if (!item.hidden) count++;
+  theme(system.matches);
+  one('#theme').onclick = () => {
+    manual = true;
+    theme(document.documentElement.dataset.theme !== 'dark');
+  };
+  system.addEventListener('change', event => { if (!manual) theme(event.matches); });
+
+  // Keep each journey's own selected stage when switching between examples.
+  function select(buttons, current) {
+    for (const item of buttons) {
+      item.setAttribute('aria-pressed', String(item === current));
+      for (const id of item.getAttribute('aria-controls').split(' ')) {
+        document.getElementById(id).hidden = item !== current;
+      }
+    }
   }
-  document.getElementById('count').textContent = count + ' 题 · 基线 → 优化';
-});
-document.getElementById('print').addEventListener('click', () => window.print());
+  for (const group of all('.switch, .stages')) {
+    const buttons = Array.from(group.querySelectorAll('button'));
+    select(buttons, buttons[0]);
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => select(buttons, button));
+      button.addEventListener('keydown', event => {
+        const next = {ArrowRight:index+1, ArrowLeft:index-1, Home:0, End:buttons.length-1}[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        const item = buttons[(next + buttons.length) % buttons.length];
+        item.focus();
+        item.click();
+      });
+    });
+  }
+
+  const questions = all('#cases .case');
+  function filter() {
+    const missesOnly = one('#filter').checked;
+    let shown = 0;
+    for (const item of questions) {
+      item.hidden = missesOnly && item.dataset.miss === '0';
+      if (!item.hidden) shown++;
+    }
+    for (const group of all('.group')) group.hidden = !group.querySelector('.case:not([hidden])');
+    one('#count').textContent = '显示 ' + shown + ' / ' + questions.length + ' 题';
+  }
+  one('#filter').addEventListener('change', filter);
+  filter();
+  one('#fold').onclick = () => { for (const q of questions) q.open = false; };
+  function reveal(hash) {
+    const item = document.getElementById(hash.slice(1));
+    if (!questions.includes(item)) return;
+    if (item.hidden) {
+      one('#filter').checked = false;
+      filter();
+    }
+    one('#cases').open = true;
+    item.open = true;
+    item.querySelector('summary').focus({preventScroll:true});
+    item.scrollIntoView({block:'start'});
+  }
+  for (const link of all('.locate')) {
+    link.addEventListener('click', () => reveal(link.hash));
+  }
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  document.documentElement.classList.add('ready');
+  if (location.hash) reveal(location.hash);
+
+  // Print both journeys and the comparison notes. Restore the reader's open items.
+  let expandedForPrint = null;
+  one('#print').onclick = () => window.print();
+  window.addEventListener('beforeprint', () => {
+    if (expandedForPrint) return;
+    expandedForPrint = all('.compare, .live, .tests details').filter(item => !item.open);
+    for (const item of expandedForPrint) item.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    for (const item of expandedForPrint || []) item.open = false;
+    expandedForPrint = null;
+  });
+})();
 </script>
 </body>
 </html>
